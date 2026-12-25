@@ -1,0 +1,38 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Python environments
+.venv/
+venv/
+.python*/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Test and build artifacts
+.coverage
+htmlcov/
+dist/
+build/
+
+# Generated output
+output/*
+!output/.gitkeep
+
+# Logs
+*.log
+python-install*.log
