@@ -1,0 +1,724 @@
+{
+  "generated_at": "2026-12-26T10:09:48.357624Z",
+  "companies": [
+    {
+      "domain": "postman.com",
+      "company_name": "Postman",
+      "company_overview": "Postman is an API platform for building and using APIs. Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.",
+      "target_audience": [
+        "Developers",
+        "Governance teams"
+      ],
+      "products_and_services": [
+        "API client",
+        "API design",
+        "API distribution",
+        "API governance",
+        "Postman CLI"
+      ],
+      "contact_emails": [
+        "info-jp@postman.com",
+        "info@postman.com",
+        "help@postman.com"
+      ],
+      "team_members": [
+        {
+          "name": "Abhinav Asthana",
+          "role": "CEO/Co-Founder",
+          "linkedin_url": "https://www.linkedin.com/in/abhinavasthana",
+          "source_url": "https://www.postman.com/company/press-media/"
+        },
+        {
+          "name": "Ankit Sobti",
+          "role": "CTO/Co-Founder",
+          "linkedin_url": "https://www.linkedin.com/in/ankit-sobti",
+          "source_url": "https://www.postman.com/company/press-media/"
+        },
+        {
+          "name": "Abhijit Kane",
+          "role": "Product Architect/Co-Founder",
+          "linkedin_url": "https://www.linkedin.com/in/abhijitkane",
+          "source_url": "https://www.postman.com/company/press-media/"
+        }
+      ],
+      "confidence_score": 1.0,
+      "confidence_reason": "Score 1.000 from 8/8 successful pages; supported: overview, target audience, products/services, contact email, leadership; missing or unsupported: none; 19 evidence item(s) retained.",
+      "sources": [
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "info-jp@postman.com",
+          "source_url": "https://www.postman.com/company/about-postman/",
+          "supporting_quote": "info-jp@postman.com",
+          "source_type": "website"
+        },
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "info@postman.com",
+          "source_url": "https://www.postman.com/company/about-postman/",
+          "supporting_quote": "info@postman.com",
+          "source_type": "website"
+        },
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "help@postman.com",
+          "source_url": "https://www.postman.com/company/contact-sales/",
+          "supporting_quote": "help@postman.com",
+          "source_type": "website"
+        },
+        {
+          "field_name": "target_audience",
+          "extracted_value": "Developers",
+          "source_url": "https://www.postman.com/product/",
+          "supporting_quote": "gives developers, QA, platform, and governance teams one shared workspace",
+          "source_type": "website"
+        },
+        {
+          "field_name": "target_audience",
+          "extracted_value": "Governance teams",
+          "source_url": "https://www.postman.com/solutions/api-governance/",
+          "supporting_quote": "Trusted by governance teams at",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "API client",
+          "source_url": "https://www.postman.com/product/",
+          "supporting_quote": "API client",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "API design",
+          "source_url": "https://www.postman.com/product/",
+          "supporting_quote": "API design",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "API distribution",
+          "source_url": "https://www.postman.com/product/",
+          "supporting_quote": "API distribution",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "API governance",
+          "source_url": "https://www.postman.com/solutions/api-governance/",
+          "supporting_quote": "API Governance | Postman API Platform",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "Postman CLI",
+          "source_url": "https://www.postman.com/product/",
+          "supporting_quote": "The Postman CLI is the command-line tool that runs your collections and tests",
+          "source_type": "website"
+        },
+        {
+          "field_name": "team_members",
+          "extracted_value": "Abhinav Asthana",
+          "source_url": "https://www.postman.com/company/press-media/",
+          "supporting_quote": "Abhinav Asthana CEO/Co-Founder",
+          "source_type": "website"
+        },
+        {
+          "field_name": "linkedin_url",
+          "extracted_value": "https://www.linkedin.com/in/abhinavasthana",
+          "source_url": "https://www.postman.com/company/press-media/",
+          "supporting_quote": "Abhinav Asthana CEO/Co-Founder",
+          "source_type": "website"
+        },
+        {
+          "field_name": "team_members",
+          "extracted_value": "Ankit Sobti",
+          "source_url": "https://www.postman.com/company/press-media/",
+          "supporting_quote": "Ankit Sobti CTO/Co-Founder",
+          "source_type": "website"
+        },
+        {
+          "field_name": "linkedin_url",
+          "extracted_value": "https://www.linkedin.com/in/ankit-sobti",
+          "source_url": "https://www.postman.com/company/press-media/",
+          "supporting_quote": "Ankit Sobti CTO/Co-Founder",
+          "source_type": "website"
+        },
+        {
+          "field_name": "team_members",
+          "extracted_value": "Abhijit Kane",
+          "source_url": "https://www.postman.com/company/press-media/",
+          "supporting_quote": "Abhijit Kane Product Architect/Co-Founder",
+          "source_type": "website"
+        },
+        {
+          "field_name": "linkedin_url",
+          "extracted_value": "https://www.linkedin.com/in/abhijitkane",
+          "source_url": "https://www.postman.com/company/press-media/",
+          "supporting_quote": "Abhijit Kane Product Architect/Co-Founder",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_overview",
+          "extracted_value": "Postman is an API platform for building and using APIs.",
+          "source_url": "https://www.postman.com/company/about-postman/",
+          "supporting_quote": "Postman is an API platform for building and using APIs.",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_overview",
+          "extracted_value": "Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.",
+          "source_url": "https://www.postman.com/company/about-postman/",
+          "supporting_quote": "Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_name",
+          "extracted_value": "Postman",
+          "source_url": "https://www.postman.com/company/about-postman/",
+          "supporting_quote": "Postman is an API platform for building and using APIs.",
+          "source_type": "website"
+        }
+      ],
+      "processing_status": "success",
+      "errors": [],
+      "crawl_metadata": {
+        "pages_discovered": 29,
+        "pages_attempted": 8,
+        "pages_succeeded": 8,
+        "pages_failed": 0,
+        "total_characters_extracted": 19134,
+        "crawl_duration_seconds": 16.545,
+        "browser_used": true,
+        "page_stats": [
+          {
+            "url": "https://www.postman.com/",
+            "status_code": 200,
+            "characters": 1711,
+            "words": 267,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://www.postman.com/company/press-media/",
+            "status_code": 200,
+            "characters": 3494,
+            "words": 510,
+            "method": "beautifulsoup-fallback",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://www.postman.com/company/about-postman/",
+            "status_code": 200,
+            "characters": 2778,
+            "words": 441,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://www.postman.com/company/contact-sales/",
+            "status_code": 200,
+            "characters": 399,
+            "words": 66,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://www.postman.com/product/",
+            "status_code": 200,
+            "characters": 3500,
+            "words": 561,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://www.postman.com/solutions/api-governance/",
+            "status_code": 200,
+            "characters": 3500,
+            "words": 545,
+            "method": "beautifulsoup-fallback",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://www.postman.com/company/contact-us/",
+            "status_code": 200,
+            "characters": 963,
+            "words": 137,
+            "method": "beautifulsoup-fallback",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://www.postman.com/lp/api-first-company/",
+            "status_code": 200,
+            "characters": 2789,
+            "words": 412,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          }
+        ]
+      },
+      "usage_metadata": {
+        "model": "openai/gpt-oss-120b",
+        "input_tokens": 3517,
+        "output_tokens": 1664,
+        "estimated_cost_usd": 0.00234205,
+        "usage_available": true,
+        "processing_duration_seconds": 3.421
+      }
+    },
+    {
+      "domain": "supabase.com",
+      "company_name": "Supabase",
+      "company_overview": "Supabase is the complete Postgres developer platform of choice for agencies building production applications. Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings.",
+      "target_audience": [
+        "Agencies"
+      ],
+      "products_and_services": [
+        "Postgres Database",
+        "Authentication",
+        "Edge Functions",
+        "Storage",
+        "Realtime",
+        "Vector",
+        "Data APIs"
+      ],
+      "contact_emails": [
+        "abuse@supabase.com",
+        "help-events@supabase.com",
+        "legal@supabase.com",
+        "privacy@supabase.com",
+        "security@supabase.com"
+      ],
+      "team_members": [
+        {
+          "name": "Tracy Lane",
+          "role": "General Counsel",
+          "linkedin_url": null,
+          "source_url": "https://supabase.com/contact-us"
+        }
+      ],
+      "confidence_score": 1.0,
+      "confidence_reason": "Score 1.000 from 8/8 successful pages; supported: overview, target audience, products/services, contact email, leadership; missing or unsupported: none; 17 evidence item(s) retained.",
+      "sources": [
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "abuse@supabase.com",
+          "source_url": "https://supabase.com/contact-us",
+          "supporting_quote": "abuse@supabase.com",
+          "source_type": "website"
+        },
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "help-events@supabase.com",
+          "source_url": "https://supabase.com/contact-us",
+          "supporting_quote": "help-events@supabase.com",
+          "source_type": "website"
+        },
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "legal@supabase.com",
+          "source_url": "https://supabase.com/contact-us",
+          "supporting_quote": "legal@supabase.com",
+          "source_type": "website"
+        },
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "privacy@supabase.com",
+          "source_url": "https://supabase.com/contact-us",
+          "supporting_quote": "privacy@supabase.com",
+          "source_type": "website"
+        },
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "security@supabase.com",
+          "source_url": "https://supabase.com/contact-us",
+          "supporting_quote": "security@supabase.com",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_name",
+          "extracted_value": "Supabase",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Supabase | The Postgres Development Platform",
+          "source_type": "website"
+        },
+        {
+          "field_name": "target_audience",
+          "extracted_value": "Agencies",
+          "source_url": "https://supabase.com/solutions/agencies",
+          "supporting_quote": "Supabase for Agencies",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "Postgres Database",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Postgres Database",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "Authentication",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Authentication",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "Edge Functions",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Edge Functions",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "Storage",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Storage",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "Realtime",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Realtime",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "Vector",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Vector",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "Data APIs",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Data APIs",
+          "source_type": "website"
+        },
+        {
+          "field_name": "team_members",
+          "extracted_value": "Tracy Lane",
+          "source_url": "https://supabase.com/contact-us",
+          "supporting_quote": "Tracy Lane, General Counsel of Supabase",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_overview",
+          "extracted_value": "Supabase is the complete Postgres developer platform of choice for agencies building production applications.",
+          "source_url": "https://supabase.com/solutions/agencies",
+          "supporting_quote": "Supabase is the complete Postgres developer platform of choice for agencies building production applications.",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_overview",
+          "extracted_value": "Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings.",
+          "source_url": "https://supabase.com/",
+          "supporting_quote": "Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings.",
+          "source_type": "website"
+        }
+      ],
+      "processing_status": "success",
+      "errors": [],
+      "crawl_metadata": {
+        "pages_discovered": 33,
+        "pages_attempted": 8,
+        "pages_succeeded": 8,
+        "pages_failed": 0,
+        "total_characters_extracted": 22244,
+        "crawl_duration_seconds": 13.44,
+        "browser_used": true,
+        "page_stats": [
+          {
+            "url": "https://supabase.com/",
+            "status_code": 200,
+            "characters": 2128,
+            "words": 300,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://supabase.com/company",
+            "status_code": 200,
+            "characters": 1510,
+            "words": 214,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://supabase.com/contact-us",
+            "status_code": 200,
+            "characters": 1292,
+            "words": 179,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://supabase.com/solutions/agencies",
+            "status_code": 200,
+            "characters": 3499,
+            "words": 503,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://supabase.com/customers",
+            "status_code": 200,
+            "characters": 3482,
+            "words": 525,
+            "method": "beautifulsoup-fallback",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://supabase.com/pricing",
+            "status_code": 200,
+            "characters": 3496,
+            "words": 582,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://supabase.com/docs/guides/platform/compute-and-disk",
+            "status_code": 200,
+            "characters": 3463,
+            "words": 542,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://supabase.com/security",
+            "status_code": 200,
+            "characters": 3374,
+            "words": 501,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          }
+        ]
+      },
+      "usage_metadata": {
+        "model": "openai/gpt-oss-120b",
+        "input_tokens": 3974,
+        "output_tokens": 1033,
+        "estimated_cost_usd": 0.00204485,
+        "usage_available": true,
+        "processing_duration_seconds": 46.108
+      }
+    },
+    {
+      "domain": "vapi.ai",
+      "company_name": "Vapi",
+      "company_overview": "One platform for all your voice agents. Build, test, and deploy in minutes.",
+      "target_audience": [
+        "developers",
+        "enterprises"
+      ],
+      "products_and_services": [
+        "voice AI agents",
+        "tool calling",
+        "real-time monitoring"
+      ],
+      "contact_emails": [
+        "support@vapi.ai",
+        "infosec@vapi.ai",
+        "privacy@vapi.ai"
+      ],
+      "team_members": [],
+      "confidence_score": 0.9,
+      "confidence_reason": "Score 0.900 from 8/8 successful pages; supported: overview, target audience, products/services, contact email; missing or unsupported: leadership; 11 evidence item(s) retained.",
+      "sources": [
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "support@vapi.ai",
+          "source_url": "https://docs.vapi.ai/support",
+          "supporting_quote": "support@vapi.ai",
+          "source_type": "website"
+        },
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "infosec@vapi.ai",
+          "source_url": "https://security.vapi.ai/",
+          "supporting_quote": "infosec@vapi.ai",
+          "source_type": "website"
+        },
+        {
+          "field_name": "contact_emails",
+          "extracted_value": "privacy@vapi.ai",
+          "source_url": "https://security.vapi.ai/",
+          "supporting_quote": "privacy@vapi.ai",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_name",
+          "extracted_value": "Vapi",
+          "source_url": "https://vapi.ai/",
+          "supporting_quote": "Vapi - Build Advanced Voice AI Agents",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_overview",
+          "extracted_value": "One platform for all your voice agents.",
+          "source_url": "https://vapi.ai/",
+          "supporting_quote": "One platform for all your voice agents.",
+          "source_type": "website"
+        },
+        {
+          "field_name": "company_overview",
+          "extracted_value": "Build, test, and deploy in minutes.",
+          "source_url": "https://vapi.ai/",
+          "supporting_quote": "Build, test, and deploy in minutes.",
+          "source_type": "website"
+        },
+        {
+          "field_name": "target_audience",
+          "extracted_value": "developers",
+          "source_url": "https://vapi.ai/platform",
+          "supporting_quote": "Built for developers, ready for business.",
+          "source_type": "website"
+        },
+        {
+          "field_name": "target_audience",
+          "extracted_value": "enterprises",
+          "source_url": "https://vapi.ai/",
+          "supporting_quote": "Built for Enterprises Everything a Fortune 100 needs to deploy at scale",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "voice AI agents",
+          "source_url": "https://vapi.ai/",
+          "supporting_quote": "Vapi - Build Advanced Voice AI Agents",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "tool calling",
+          "source_url": "https://vapi.ai/platform",
+          "supporting_quote": "Tool calling Intelligently access data and perform actions across your applications.",
+          "source_type": "website"
+        },
+        {
+          "field_name": "products_and_services",
+          "extracted_value": "real-time monitoring",
+          "source_url": "https://vapi.ai/",
+          "supporting_quote": "Orchestration, real-time monitoring, and enterprise-grade configurability built for scale.",
+          "source_type": "website"
+        }
+      ],
+      "processing_status": "success",
+      "errors": [],
+      "crawl_metadata": {
+        "pages_discovered": 21,
+        "pages_attempted": 8,
+        "pages_succeeded": 8,
+        "pages_failed": 0,
+        "total_characters_extracted": 19703,
+        "crawl_duration_seconds": 15.056,
+        "browser_used": true,
+        "page_stats": [
+          {
+            "url": "https://vapi.ai/",
+            "status_code": 200,
+            "characters": 2166,
+            "words": 319,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://vapi.ai/platform",
+            "status_code": 200,
+            "characters": 1945,
+            "words": 283,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://vapi.ai/customers",
+            "status_code": 200,
+            "characters": 1463,
+            "words": 237,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://docs.vapi.ai/support",
+            "status_code": 200,
+            "characters": 1142,
+            "words": 165,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://docs.vapi.ai/config-as-code",
+            "status_code": 200,
+            "characters": 3491,
+            "words": 589,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://docs.vapi.ai/build-with-your-ai-agent",
+            "status_code": 200,
+            "characters": 3492,
+            "words": 598,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://security.vapi.ai/",
+            "status_code": 200,
+            "characters": 3500,
+            "words": 497,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          },
+          {
+            "url": "https://vapi.ai/pricing",
+            "status_code": 200,
+            "characters": 2504,
+            "words": 392,
+            "method": "trafilatura",
+            "succeeded": true,
+            "error": null
+          }
+        ]
+      },
+      "usage_metadata": {
+        "model": "openai/gpt-oss-120b",
+        "input_tokens": 3922,
+        "output_tokens": 1148,
+        "estimated_cost_usd": 0.00210934,
+        "usage_available": true,
+        "processing_duration_seconds": 41.974
+      }
+    }
+  ],
+  "execution_time_seconds": 143.204,
+  "total_input_tokens": 11413,
+  "total_output_tokens": 3845,
+  "total_tokens": 15258,
+  "estimated_cost_usd": 0.00649624,
+  "usage_available": true
+}
