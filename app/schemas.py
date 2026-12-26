@@ -8,8 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .utils import is_http_url, sentence_count_is_two
-
+from .utils import is_http_url, normalize_linkedin_profile, sentence_count_is_two
 
 EMAIL_FORMAT = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
@@ -27,9 +26,12 @@ class TeamMember(BaseModel):
     @field_validator("linkedin_url")
     @classmethod
     def validate_linkedin_url(cls, value: str | None) -> str | None:
-        if value is not None and (not is_http_url(value) or "linkedin.com/" not in value.lower()):
-            raise ValueError("linkedin_url must be a public LinkedIn HTTP(S) URL")
-        return value
+        if value is None:
+            return None
+        profile = normalize_linkedin_profile(value)
+        if profile is None:
+            raise ValueError("linkedin_url must be a LinkedIn person profile")
+        return profile
 
     @field_validator("source_url")
     @classmethod
@@ -155,19 +157,12 @@ class LLMExtraction(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    company_name: str | None = Field(default=None, max_length=240)
-    company_overview: str | None = Field(default=None, max_length=2_000)
-    target_audience: list[str] = Field(default_factory=list)
-    products_and_services: list[str] = Field(default_factory=list)
-    team_members: list[LLMTeamMember] = Field(default_factory=list)
-    sources: list[Evidence] = Field(default_factory=list)
-
-    @field_validator("company_overview")
-    @classmethod
-    def overview_has_two_sentences_when_present(cls, value: str | None) -> str | None:
-        if value is not None and not sentence_count_is_two(value):
-            raise ValueError("company_overview must contain exactly two sentences")
-        return value
+    company_name: str | None = Field(max_length=240)
+    company_overview: str | None = Field(max_length=2_000)
+    target_audience: list[str]
+    products_and_services: list[str]
+    team_members: list[LLMTeamMember]
+    sources: list[Evidence]
 
 
 class RunOutput(BaseModel):

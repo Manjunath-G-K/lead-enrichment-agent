@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True, slots=True)
 class UsageRecord:
-    """Usage returned by a single LLM call."""
+    """Provider-reported usage for one enrichment request and its retry, if any."""
 
     model: str | None
     input_tokens: int | None

@@ -8,7 +8,6 @@ import socket
 from collections.abc import Iterable
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
-
 TRACKING_QUERY_KEYS = {
     "_ga",
     "_gl",
@@ -27,6 +26,8 @@ TRACKING_QUERY_KEYS = {
     "utm_term",
 }
 
+NAT64_WELL_KNOWN_PREFIX = ipaddress.IPv6Network("64:ff9b::/96")
+
 
 class InvalidDomainError(ValueError):
     """Raised when a user-supplied domain is invalid or unsafe."""
@@ -40,20 +41,22 @@ def is_safe_hostname(hostname: str) -> bool:
     """Reject loopback, private, link-local and local-only hostnames."""
 
     host = hostname.lower().rstrip(".")
-    if host in {"localhost", "localhost.localdomain", "broadcasthost"} or host.endswith(".local"):
+    if host in {"localhost", "localhost.localdomain", "broadcasthost"} or host.endswith((".local", ".localhost")):
         return False
     try:
         address = ipaddress.ip_address(host)
     except ValueError:
         return bool(re.fullmatch(r"[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?", host)) and ".." not in host
-    return not (
-        address.is_private
-        or address.is_loopback
-        or address.is_link_local
-        or address.is_multicast
-        or address.is_reserved
-        or address.is_unspecified
-    )
+    if isinstance(address, ipaddress.IPv6Address):
+        if address.ipv4_mapped is not None:
+            return is_safe_hostname(str(address.ipv4_mapped))
+        if address in NAT64_WELL_KNOWN_PREFIX:
+            # DNS64 can synthesize public destinations. Apply the IPv4 checks to the embedded address.
+            embedded = ipaddress.IPv4Address(int(address) & 0xFFFFFFFF)
+            return is_safe_hostname(str(embedded))
+        if address.is_site_local:
+            return False
+    return address.is_global and not (address.is_multicast or address.is_reserved)
 
 
 def resolves_to_public_host(hostname: str) -> bool:
@@ -85,7 +88,7 @@ def normalize_domain(value: str) -> str:
         parsed = urlsplit(candidate)
     except ValueError as exc:
         raise InvalidDomainError("domain is not a valid URL") from exc
-    if parsed.scheme not in {"http", "https"} or parsed.username or parsed.password:
+    if parsed.scheme not in {"http", "https"} or parsed.username is not None or parsed.password is not None:
         raise InvalidDomainError("only public HTTP(S) domains without credentials are allowed")
     try:
         _ = parsed.port
@@ -122,8 +125,10 @@ def strip_tracking_parameters(query: str) -> str:
 def normalize_url(url: str, *, base_url: str | None = None) -> str:
     """Normalize an HTTP(S) URL for deduplication and safe navigation."""
 
-    candidate = urljoin(base_url, url) if base_url else url
+    if "\\" in url or any(ord(char) < 32 or ord(char) == 127 for char in url):
+        raise UnsafeUrlError("URL contains invalid characters")
     try:
+        candidate = urljoin(base_url, url) if base_url else url
         parsed = urlsplit(candidate)
     except ValueError as exc:
         raise UnsafeUrlError("URL is malformed") from exc
@@ -140,8 +145,8 @@ def normalize_url(url: str, *, base_url: str | None = None) -> str:
     if is_literal_ip and ":" in parsed_hostname:
         raise UnsafeUrlError("IPv6 URLs are not supported")
     if (
-        parsed.username
-        or parsed.password
+        parsed.username is not None
+        or parsed.password is not None
         or not is_safe_hostname(parsed_hostname)
         or (not is_literal_ip and "." not in parsed_hostname)
     ):
@@ -156,7 +161,7 @@ def normalize_url(url: str, *, base_url: str | None = None) -> str:
     except ValueError as exc:
         raise UnsafeUrlError("URL port is invalid") from exc
     netloc = host
-    if port and not ((parsed.scheme == "https" and port == 443) or (parsed.scheme == "http" and port == 80)):
+    if port is not None and port != (443 if parsed.scheme == "https" else 80):
         netloc = f"{host}:{port}"
     path = parsed.path or "/"
     query = strip_tracking_parameters(parsed.query)
@@ -179,6 +184,28 @@ def is_http_url(value: str) -> bool:
     except (UnsafeUrlError, ValueError):
         return False
     return True
+
+
+def normalize_linkedin_profile(value: str) -> str | None:
+    """Return a canonical HTTPS URL for a LinkedIn person profile."""
+
+    try:
+        parsed = urlsplit(normalize_url(value))
+    except ValueError:
+        return None
+    if not re.fullmatch(r"(?:(?:www|[a-z]{2})\.)?linkedin\.com", parsed.hostname or "") or parsed.port is not None:
+        return None
+    if not re.fullmatch(r"/in/[a-zA-Z0-9][a-zA-Z0-9_-]*/?", parsed.path):
+        return None
+    return f"https://www.linkedin.com{parsed.path.rstrip('/')}"
+
+
+def contains_phrase(text: str, phrase: str) -> bool:
+    """Match a complete phrase across case and whitespace differences."""
+
+    needle = " ".join(phrase.casefold().split())
+    haystack = " ".join(text.casefold().split())
+    return bool(needle and re.search(rf"(?<!\w){re.escape(needle)}(?!\w)", haystack))
 
 
 def normalize_whitespace(text: str) -> str:
@@ -215,11 +242,11 @@ def dedupe_strings(values: Iterable[str]) -> list[str]:
 def count_sentences(text: str) -> int:
     """Count ordinary prose sentences without treating decimal points as endings."""
 
-    cleaned = re.sub(r"\b(?:e\.g|i\.e|etc|mr|mrs|dr|vs)\.", "", text, flags=re.IGNORECASE)
-    return len(re.findall(r"[^.!?]*(?:[.!?](?=\s|$))", cleaned))
+    cleaned = re.sub(r"\b(?:e\.g|i\.e|etc|mr|mrs|dr|vs)\.(?=\s+\S)", "", text, flags=re.IGNORECASE)
+    return sum(any(char.isalnum() for char in part) for part in re.split(r"[.!?]+(?=\s|$)", cleaned))
 
 
 def sentence_count_is_two(text: str) -> bool:
     """Return whether text contains exactly two sentence endings."""
 
-    return count_sentences(text) == 2
+    return text.rstrip().endswith((".", "!", "?")) and count_sentences(text) == 2

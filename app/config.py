@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import math
 import os
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from dotenv import load_dotenv
+
+DEFAULT_LLM_MODEL = "openai/gpt-oss-120b"
+DEFAULT_LLM_BASE_URL = "https://api.groq.com/openai/v1"
+DEFAULT_USER_AGENT = "SignalForge/0.1 (public-web-research)"
 
 
 def _env_int(name: str, default: int, *, minimum: int = 0) -> int:
@@ -45,9 +49,9 @@ class Settings:
     crawler, LLM client and output layer.
     """
 
-    groq_api_key: str | None = None
-    llm_model: str = "llama-3.3-70b-versatile"
-    llm_base_url: str = "https://api.groq.com/openai/v1"
+    groq_api_key: str | None = field(default=None, repr=False)
+    llm_model: str = DEFAULT_LLM_MODEL
+    llm_base_url: str = DEFAULT_LLM_BASE_URL
     max_pages_per_domain: int = 8
     page_timeout_ms: int = 30_000
     navigation_timeout_ms: int = 20_000
@@ -56,11 +60,11 @@ class Settings:
     max_content_chars_per_page: int = 12_000
     max_context_chars: int = 45_000
     max_raw_html_chars: int = 1_000_000
-    user_agent: str = "SignalForge/0.1 (public-web-research)"
+    user_agent: str = DEFAULT_USER_AGENT
     llm_max_tokens: int = 2_000
     llm_input_cost_per_million: float | None = None
     llm_output_cost_per_million: float | None = None
-    tavily_api_key: str | None = None
+    tavily_api_key: str | None = field(default=None, repr=False)
     enable_search: bool = False
     robots_timeout_seconds: float = 5.0
     domain_timeout_seconds: float = 180.0
@@ -79,7 +83,7 @@ class Settings:
         self.validate_base()
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         """Load and validate settings from `.env` and process environment."""
 
         load_dotenv()
@@ -87,8 +91,8 @@ class Settings:
         output_price = os.getenv("LLM_OUTPUT_COST_PER_MILLION")
         settings = cls(
             groq_api_key=os.getenv("GROQ_API_KEY") or None,
-            llm_model=os.getenv("LLM_MODEL") or cls.llm_model,
-            llm_base_url=os.getenv("LLM_BASE_URL") or cls.llm_base_url,
+            llm_model=os.getenv("LLM_MODEL") or DEFAULT_LLM_MODEL,
+            llm_base_url=os.getenv("LLM_BASE_URL") or DEFAULT_LLM_BASE_URL,
             max_pages_per_domain=_env_int("MAX_PAGES_PER_DOMAIN", 8, minimum=1),
             page_timeout_ms=_env_int("PAGE_TIMEOUT", 30_000, minimum=1_000),
             navigation_timeout_ms=_env_int("NAVIGATION_TIMEOUT", 20_000, minimum=1_000),
@@ -97,7 +101,7 @@ class Settings:
             max_content_chars_per_page=_env_int("MAX_CONTENT_CHARS_PER_PAGE", 12_000, minimum=500),
             max_context_chars=_env_int("MAX_CONTEXT_CHARS", 45_000, minimum=2_000),
             max_raw_html_chars=_env_int("MAX_RAW_HTML_CHARS", 1_000_000, minimum=50_000),
-            user_agent=os.getenv("USER_AGENT") or cls.user_agent,
+            user_agent=os.getenv("USER_AGENT") or DEFAULT_USER_AGENT,
             llm_max_tokens=_env_int("LLM_MAX_TOKENS", 2_000, minimum=128),
             llm_input_cost_per_million=(float(input_price) if input_price else None),
             llm_output_cost_per_million=(float(output_price) if output_price else None),
@@ -116,14 +120,12 @@ class Settings:
             raise ValueError("LLM_MODEL must not be empty")
         if not self.llm_base_url.startswith(("http://", "https://")):
             raise ValueError("LLM_BASE_URL must be an HTTP(S) URL")
-        if (
-            self.llm_input_cost_per_million is not None
-            and (not math.isfinite(self.llm_input_cost_per_million) or self.llm_input_cost_per_million < 0)
+        if self.llm_input_cost_per_million is not None and (
+            not math.isfinite(self.llm_input_cost_per_million) or self.llm_input_cost_per_million < 0
         ):
             raise ValueError("LLM_INPUT_COST_PER_MILLION cannot be negative")
-        if (
-            self.llm_output_cost_per_million is not None
-            and (not math.isfinite(self.llm_output_cost_per_million) or self.llm_output_cost_per_million < 0)
+        if self.llm_output_cost_per_million is not None and (
+            not math.isfinite(self.llm_output_cost_per_million) or self.llm_output_cost_per_million < 0
         ):
             raise ValueError("LLM_OUTPUT_COST_PER_MILLION cannot be negative")
 
@@ -134,7 +136,7 @@ class Settings:
         if not self.groq_api_key:
             raise ValueError("GROQ_API_KEY is required unless --no-llm is used")
 
-    def with_cli_overrides(self, values: dict[str, Any]) -> "Settings":
+    def with_cli_overrides(self, values: dict[str, Any]) -> Settings:
         """Return a copy with non-None CLI values applied."""
 
         updates: dict[str, Any] = {}

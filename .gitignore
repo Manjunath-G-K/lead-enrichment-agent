@@ -32,7 +32,9 @@ build/
 # Generated output
 output/*
 !output/.gitkeep
+!output/output.json
 
 # Logs
+logs/
 *.log
 python-install*.log

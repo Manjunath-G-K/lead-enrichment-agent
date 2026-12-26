@@ -7,7 +7,7 @@ import asyncio
 import logging
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .config import Settings
@@ -15,8 +15,8 @@ from .cost_tracker import CostTracker, UsageRecord
 from .enrichment import EnrichmentPipeline
 from .llm_client import LLMClient
 from .logger import configure_logging, log_event
-from .search_client import TavilySearchClient
 from .schemas import CompanyEnrichment, RunOutput
+from .search_client import TavilySearchClient
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -47,7 +47,7 @@ def _print_progress(index: int, total: int, result: CompanyEnrichment) -> None:
 def _write_output(path_value: str, payload: RunOutput) -> Path:
     path = Path(path_value)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(payload.model_dump_json(indent=2), encoding="utf-8")
+    path.write_text(payload.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
     return path
 
 
@@ -64,9 +64,7 @@ async def execute(
     logger = logging.getLogger(__name__)
     llm_client = LLMClient(settings, logger=logger) if use_llm else None
     search_client = (
-        TavilySearchClient(settings.tavily_api_key)
-        if settings.enable_search and settings.tavily_api_key
-        else None
+        TavilySearchClient(settings.tavily_api_key) if settings.enable_search and settings.tavily_api_key else None
     )
     if settings.enable_search and search_client is None:
         log_event(
@@ -95,7 +93,7 @@ async def execute(
         )
     input_tokens, output_tokens, total_tokens, estimated_cost = tracker.totals()
     payload = RunOutput(
-        generated_at=datetime.now(timezone.utc),
+        generated_at=datetime.now(UTC),
         companies=results,
         execution_time_seconds=round(time.perf_counter() - started, 3),
         total_input_tokens=input_tokens,

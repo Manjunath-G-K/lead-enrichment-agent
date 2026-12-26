@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
-from urllib.parse import urlsplit
 
 import httpx
 
-from .utils import normalize_url
+from .utils import contains_phrase, normalize_linkedin_profile
 
 
 class SearchError(RuntimeError):
@@ -24,10 +22,6 @@ class SearchHint:
     snippet: str
 
 
-def _company_tokens(company_name: str) -> list[str]:
-    return [token for token in re.findall(r"[a-z0-9]+", company_name.casefold()) if len(token) > 2]
-
-
 class TavilySearchClient:
     """Minimal async Tavily client; it never scrapes search-result HTML."""
 
@@ -39,10 +33,11 @@ class TavilySearchClient:
         self.api_key = api_key
         self.timeout_seconds = timeout_seconds
 
-    async def search_leadership(self, company_name: str, domain: str) -> list[SearchHint]:
+    async def search_leadership(self, company_name: str, domain: str, *, person: str | None = None) -> list[SearchHint]:
         """Return validated LinkedIn `/in/` results matching the company name."""
 
-        query = f'"{company_name}" leadership site:linkedin.com/in {domain}'
+        topic = f'"{person}"' if person else "leadership"
+        query = f'{topic} "{company_name}" site:linkedin.com/in {domain}'
         try:
             async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
                 response = await client.post(
@@ -58,11 +53,10 @@ class TavilySearchClient:
                 response.raise_for_status()
                 payload = response.json()
         except (httpx.HTTPError, ValueError) as exc:
-            raise SearchError(f"Tavily request failed: {type(exc).__name__}: {str(exc)[:240]}") from exc
+            raise SearchError(f"Tavily request failed: {type(exc).__name__}") from exc
 
         if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
             raise SearchError("Tavily response did not contain a results list")
-        tokens = _company_tokens(company_name)
         hints: list[SearchHint] = []
         for result in payload["results"]:
             if not isinstance(result, dict):
@@ -72,18 +66,10 @@ class TavilySearchClient:
             snippet = str(result.get("content") or result.get("snippet") or "").strip()
             if not isinstance(raw_url, str) or not raw_url:
                 continue
-            try:
-                url = normalize_url(raw_url)
-            except ValueError:
+            url = normalize_linkedin_profile(raw_url)
+            if not url or not (contains_phrase(title, company_name) or contains_phrase(snippet, company_name)):
                 continue
-            parsed = urlsplit(url)
-            searchable = f"{title} {snippet}".casefold()
-            if (
-                parsed.hostname not in {"linkedin.com", "www.linkedin.com"}
-                or not parsed.path.lower().startswith("/in/")
-                or not tokens
-                or not any(token in searchable for token in tokens)
-            ):
+            if person and not contains_phrase(title, person):
                 continue
             hints.append(SearchHint(title=title[:240], url=url, snippet=snippet[:600]))
         return hints

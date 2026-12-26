@@ -10,20 +10,22 @@ from bs4 import BeautifulSoup
 
 from .utils import is_same_domain_or_subdomain, normalize_url
 
-
 IMPORTANT_PATHS = {
     "about": 42,
     "about-us": 46,
     "company": 40,
     "contact": 38,
     "customers": 33,
-    "leadership": 44,
+    "leadership": 58,
     "pricing": 34,
     "product": 36,
     "products": 38,
+    "platform": 42,
     "solutions": 30,
     "team": 44,
 }
+
+TOPIC_PRIORITY = {"home": 0, "leadership": 1, "company": 2, "audience": 3, "product": 4, "contact": 5}
 
 BLOCKED_PATH_PARTS = {
     "account",
@@ -96,12 +98,53 @@ def _path_tokens(url: str) -> list[str]:
     return [token for token in re.split(r"[-_/]+", path) if token]
 
 
+def page_topic(url: str) -> str:
+    """Classify page intent by path, keeping audience and staff pages distinct."""
+
+    parts = urlsplit(url).path.lower().strip("/").split("/")
+    if not parts[0]:
+        return "home"
+    tokens = set(_path_tokens(url))
+    if tokens & {"blog", "news"}:
+        return "other"
+    if "community" not in tokens and tokens & {"leadership", "executives", "founders", "team", "press", "media"}:
+        return "leadership"
+    if tokens & {"about", "company"} and not tokens & {"contact", "sales", "pricing"}:
+        return "company"
+    if "customers" in tokens:
+        return "customer"
+    if "use-cases" in parts or tokens & {
+        "solutions",
+        "industries",
+        "enterprise",
+        "developers",
+        "startups",
+    }:
+        return "audience"
+    if tokens & {"contact", "support", "sales"}:
+        return "contact"
+    if tokens & {"product", "products", "platform", "features", "pricing"}:
+        return "product"
+    return "other"
+
+
+def unlocalized_equivalent(url: str) -> str | None:
+    """Find a possible duplicate without assuming a language-only path is dispensable."""
+
+    parsed = urlsplit(url)
+    path, count = re.subn(r"^/[a-z]{2}(?:[-_][a-z]{2})?(?=/)", "", parsed.path, count=1, flags=re.IGNORECASE)
+    return parsed._replace(path=path).geturl() if count else None
+
+
 def _is_blocked(url: str) -> bool:
     parsed = urlsplit(url)
     path = parsed.path.lower()
     if any(path.endswith(extension) for extension in BLOCKED_EXTENSIONS):
         return True
     tokens = set(_path_tokens(url))
+    # Company press kits often contain dated executive bios. Keep the hub, not press archives or releases.
+    if parsed.path.lower().strip("/").split("/")[-1] in {"press", "press-media", "media-kit", "press-kit"}:
+        tokens.discard("press")
     return bool(tokens & BLOCKED_PATH_PARTS)
 
 
@@ -119,6 +162,13 @@ def _score_url(url: str, anchor_text: str) -> tuple[int, str]:
             reasons.append(f"anchor:{token}")
     if len(tokens) == 1 and tokens:
         score += 4
+    topic = page_topic(url)
+    score += {"leadership": 85, "company": 25, "audience": 26, "contact": 15, "product": 12}.get(topic, 0)
+    path = urlsplit(url).path.strip("/").lower()
+    if path.startswith("customers/"):
+        score -= 45
+    if topic == "product" and "pricing" in tokens:
+        score -= 25
     return score, ",".join(reasons) or "internal-link"
 
 
