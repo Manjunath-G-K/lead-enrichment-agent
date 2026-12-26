@@ -1,7 +1,6 @@
 import pytest
+from app.schemas import CompanyEnrichment, CrawlMetadata, Evidence, LLMExtraction, TeamMember, UsageMetadata
 from pydantic import ValidationError
-
-from app.schemas import CompanyEnrichment, CrawlMetadata, Evidence, LLMExtraction, UsageMetadata
 
 
 def _metadata() -> tuple[CrawlMetadata, UsageMetadata]:
@@ -76,3 +75,27 @@ def test_company_schema_rejects_malformed_email() -> None:
             crawl_metadata=crawl,
             usage_metadata=usage,
         )
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://another.org/linkedin.com/in/jane-doe",
+        "https://www.linkedin.com/company/example",
+        "https://linkedin.com/in/",
+        "https://www.linkedin.com:8080/in/jane-doe",
+        "https://www.linkedin.com/in/jane-doe/details",
+    ],
+)
+def test_team_member_requires_an_exact_linkedin_profile_url(url: str) -> None:
+    with pytest.raises(ValidationError):
+        TeamMember(name="Jane Doe", linkedin_url=url, source_url="https://example.org/team")
+
+
+def test_linkedin_profile_is_canonicalized() -> None:
+    member = TeamMember(
+        name="Jane Doe",
+        linkedin_url="http://linkedin.com/in/jane-doe/?trk=share#contact",
+        source_url="https://example.org/team",
+    )
+    assert member.linkedin_url == "https://www.linkedin.com/in/jane-doe"
